@@ -48,13 +48,4 @@ module.exports = defineConfig({
     headed: process.env.HEADED === '1',
     video: 'off'
   },
-  // Locally, start the app automatically. In CI the workflow starts it, and qa/staging are already running.
-  webServer: env.name === 'local' ? {
-    command: 'node server.js',
-    cwd: '..',
-    url: `${env.baseURL}/api/version`,
-    reuseExistingServer: !CI,
-    timeout: 30_000,
-    env: { APP_ENV: 'local', PORT: '3000' }
-  } : undefined
 });
