@@ -2,12 +2,22 @@
 const { expect } = require('@playwright/test');
 
 class ApiClient {
-  constructor(request) { this.request = request; }
+  constructor(request) {
+    this.request = request;
+  }
 
-  version() { return this.request.get('/api/version'); }
-  products() { return this.request.get('/api/products'); }
-  reset() { return this.request.post('/api/test/reset'); }
-  rawCreateUser(data) { return this.request.post('/api/test/users', { data }); }
+  version() {
+    return this.request.get('/api/version');
+  }
+  products() {
+    return this.request.get('/api/products');
+  }
+  reset() {
+    return this.request.post('/api/test/reset');
+  }
+  rawCreateUser(data) {
+    return this.request.post('/api/test/users', { data });
+  }
 
   /** Setup helper: creates a user and fails the test immediately if that did not work. */
   async createUser(data) {

@@ -1,10 +1,14 @@
 // One place that decides WHICH environment the tests run against (see Test Plan 5.3).
-try { process.loadEnvFile('.env'); } catch { /* no .env file: fine */ }
+try {
+  process.loadEnvFile('.env');
+} catch {
+  /* no .env file: fine */
+}
 
 const envs = {
-  local:   { baseURL: 'http://localhost:3000', testApi: true },
-  ci:      { baseURL: 'http://localhost:3000', testApi: true },
-  qa:      { baseURL: process.env.QA_URL, testApi: true },
+  local: { baseURL: 'http://localhost:3000', testApi: true },
+  ci: { baseURL: 'http://localhost:3000', testApi: true },
+  qa: { baseURL: process.env.QA_URL, testApi: true },
   staging: { baseURL: process.env.STAGING_URL, testApi: false } // no reset or test endpoints here
 };
 
