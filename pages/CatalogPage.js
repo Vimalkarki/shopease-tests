@@ -7,9 +7,17 @@ class CatalogPage {
     this.cards = page.getByTestId('product-card');
     this.buildVersion = page.getByTestId('build-version');
   }
-  async goto() { await this.page.goto('/'); }
-  card(name) { return this.cards.filter({ has: this.page.getByTestId('product-name').filter({ hasText: name }) }); }
-  soldOutBadge(name) { return this.card(name).getByTestId('sold-out-badge'); }
-  addToCart(name) { return this.card(name).getByTestId('add-to-cart'); }
+  async goto() {
+    await this.page.goto('/');
+  }
+  card(name) {
+    return this.cards.filter({ has: this.page.getByTestId('product-name').filter({ hasText: name }) });
+  }
+  soldOutBadge(name) {
+    return this.card(name).getByTestId('sold-out-badge');
+  }
+  addToCart(name) {
+    return this.card(name).getByTestId('add-to-cart');
+  }
 }
 module.exports = { CatalogPage };

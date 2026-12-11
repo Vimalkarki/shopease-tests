@@ -11,11 +11,13 @@ const test = base.extend({
     await use(new ApiClient(ctx));
     await ctx.dispose();
   },
-  catalogPage: async ({ page }, use) => { await use(new CatalogPage(page)); },
+  catalogPage: async ({ page }, use) => {
+    await use(new CatalogPage(page));
+  },
   // A brand-new user created through the API, unique to this test.
   newUser: async ({ api }, use) => {
     await use(await api.createUser({ email: uniqueEmail(), password: validPassword() }));
   }
 });
 
-module.exports = { test, expect};
+module.exports = { test, expect };

@@ -24,7 +24,7 @@ if (ALL) {
 // Mobile projects run only smoke / core flows (Test Plan 3.2)
 const coreOnly = /@smoke|@core/;
 
-const projects = browsers.flatMap(b => [
+const projects = browsers.flatMap((b) => [
   { name: b.name, testDir: './tests', use: b.use, ...(b.core ? { grep: coreOnly } : {}) },
   { name: `bdd-${b.name}`, testDir: bddDir, use: b.use, ...(b.core ? { grep: coreOnly } : {}) }
 ]);
@@ -47,5 +47,5 @@ module.exports = defineConfig({
     launchOptions: { slowMo: process.env.SLOWMO ? Number(process.env.SLOWMO) : 0 },
     headed: process.env.HEADED === '1',
     video: 'off'
-  },
+  }
 });
