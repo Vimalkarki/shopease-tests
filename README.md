@@ -8,11 +8,11 @@ the same way a real QA environment is deployed and maintained by someone else.
 
 ## Prerequisites
 
-| Tool | Version | Needed for |
-|---|---|---|
-| Node.js | 22 or newer (tested with 24) | Running the tests |
-| Git | any recent version | Cloning the repository |
-| Java | 17 or newer | Allure reports only (optional) |
+| Tool    | Version                      | Needed for                     |
+| ------- | ---------------------------- | ------------------------------ |
+| Node.js | 22 or newer (tested with 24) | Running the tests              |
+| Git     | any recent version           | Cloning the repository         |
+| Java    | 17 or newer                  | Allure reports only (optional) |
 
 Check your versions:
 
@@ -53,11 +53,11 @@ npm install
 npx playwright install chromium
 ```
 
-| Step | Why |
-|---|---|
-| `copy .env.example .env` | Creates your private settings file. `.env` is ignored by Git and is never committed. |
-| `npm install` | Installs Playwright, the Gherkin plugin, and the Allure reporter |
-| `npx playwright install chromium` | Downloads the browser Playwright controls (large download, done once) |
+| Step                              | Why                                                                                  |
+| --------------------------------- | ------------------------------------------------------------------------------------ |
+| `copy .env.example .env`          | Creates your private settings file. `.env` is ignored by Git and is never committed. |
+| `npm install`                     | Installs Playwright, the Gherkin plugin, and the Allure reporter                     |
+| `npx playwright install chromium` | Downloads the browser Playwright controls (large download, done once)                |
 
 ## 3. Run the tests
 
@@ -94,12 +94,12 @@ so it is skipped on `local` by design. Any other skip, or any failure, needs inv
 
 ### Tags
 
-| Tag | Meaning |
-|---|---|
-| `@smoke` | Critical paths, about 10 tests, run on every pull request |
-| `@regression` | Full automated suite |
-| `@api` | API tests |
-| `@US-xxx` | Links the test to a Jira user story |
+| Tag           | Meaning                                                   |
+| ------------- | --------------------------------------------------------- |
+| `@smoke`      | Critical paths, about 10 tests, run on every pull request |
+| `@regression` | Full automated suite                                      |
+| `@api`        | API tests                                                 |
+| `@US-xxx`     | Links the test to a Jira user story                       |
 
 ## 4. Reports
 
@@ -152,14 +152,14 @@ Generated folders (`node_modules/`, `.features-gen/`, `playwright-report/`, `tes
 
 ## Troubleshooting
 
-| Symptom | Likely cause and fix |
-|---|---|
-| `ECONNREFUSED` or `ERR_CONNECTION_REFUSED` | The app is not running. Start it (section 1). |
-| `Port 3000 already in use` when starting the app | An older copy is still running. Close it. |
-| `Unknown TEST_ENV` | A typo in `.env`. Valid values: `local`, `ci`, `qa`, `staging`. |
+| Symptom                                                        | Likely cause and fix                                                                      |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `ECONNREFUSED` or `ERR_CONNECTION_REFUSED`                     | The app is not running. Start it (section 1).                                             |
+| `Port 3000 already in use` when starting the app               | An older copy is still running. Close it.                                                 |
+| `Unknown TEST_ENV`                                             | A typo in `.env`. Valid values: `local`, `ci`, `qa`, `staging`.                           |
 | `createBdd() should use 'test' extended from "playwright-bdd"` | `fixtures/index.js` must build `test` from `playwright-bdd`, not from `@playwright/test`. |
-| Gherkin tests missing from the run | Run `npx bddgen` first, or use `npm test` / `npm run test:smoke`, which do it for you. |
-| `npm run format:check` fails | Run `npm run format`, review the changes with `git diff`, then commit. |
+| Gherkin tests missing from the run                             | Run `npx bddgen` first, or use `npm test` / `npm run test:smoke`, which do it for you.    |
+| `npm run format:check` fails                                   | Run `npm run format`, review the changes with `git diff`, then commit.                    |
 
 ## Known issues
 
